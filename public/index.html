@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>NEXUS PANEL</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><div><b>NEXUS</b><small>GAME PANEL</small></div></div>
+    <div class="nav-label">MANAGEMENT</div>
+    <button class="nav active" data-view="servers">▦ <span>My Servers</span></button>
+    <button class="nav" data-view="account">◉ <span>Account</span></button>
+    <div class="side-bottom"><span class="pulse"></span> Panel interface <small>v1.0.0</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="crumb">NEXUS</span><span class="slash">/</span><b id="page-title">My Servers</b></div><div class="user"><span class="avatar">U</span><span>User</span></div></header>
+    <section class="content" id="servers-view">
+      <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>My Servers</h1><p>Manage your game servers from one place.</p></div><button class="btn secondary" id="refresh">↻ Refresh</button></div>
+      <div class="stats">
+        <article class="stat"><span>Total servers</span><strong id="total">—</strong><small>Your accessible servers</small></article>
+        <article class="stat"><span>Panel connection</span><strong id="connection">Checking</strong><small id="connection-note">Connecting to backend</small></article>
+        <article class="stat"><span>Platform</span><strong>Paper / Java</strong><small>Via Pterodactyl API</small></article>
+      </div>
+      <div class="section-title"><div><h2>Your servers</h2><p>Select a server to view controls.</p></div></div>
+      <div id="server-list" class="server-list"><div class="empty">Loading servers…</div></div>
+      <div id="notice" class="notice" role="status"></div>
+    </section>
+    <section class="content hidden" id="account-view">
+      <div class="heading"><div><div class="eyebrow">PROFILE</div><h1>Account</h1><p>Connection details for this panel.</p></div></div>
+      <div class="info-card"><h2>Backend configuration</h2><p>The Pterodactyl URL and API key are stored as server environment variables. They are not exposed in this page.</p><p>To connect, configure <code>PTERO_URL</code> and <code>PTERO_CLIENT_API_KEY</code> in your hosting provider's environment settings, then redeploy.</p></div>
+    </section>
+  </main>
+</div>
+<dialog id="server-dialog">
+  <div class="dialog-head"><div><div class="eyebrow">SERVER DETAILS</div><h2 id="dialog-name">Server</h2><p id="dialog-id"></p></div><button class="close" id="close-dialog" aria-label="Close">×</button></div>
+  <div class="resource-grid"><div><small>CPU</small><b id="cpu">—</b></div><div><small>Memory</small><b id="memory">—</b></div><div><small>Disk</small><b id="disk">—</b></div><div><small>State</small><b id="state">—</b></div></div>
+  <div class="actions"><button class="btn success" data-power="start">▶ Start</button><button class="btn warning" data-power="restart">↻ Restart</button><button class="btn danger" data-power="stop">■ Stop</button></div>
+  <p class="hint">Power actions are sent to your connected Pterodactyl server.</p>
+</dialog>
+<script src="/app.js"></script>
+</body></html>
